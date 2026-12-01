@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-
+public delegate void PlayerSelectCharacterEvent(CharacterBase selectedCharacter);
 
 public class PlayerController : ControllerBase, IFunctionable
 {
+    public static PlayerSelectCharacterEvent OnPlayerSelectCharacter;
+
     GuideLine dragGuide;
 
 	int lastSelected = -1;
@@ -341,7 +343,8 @@ public class PlayerController : ControllerBase, IFunctionable
 	{
 		base.OnSelect(newTarget);
         TileManager.SetCharacterInput(SelectedCharacter);
-	}
+        OnPlayerSelectCharacter?.Invoke(SelectedCharacter);
+    }
 
 	protected override void OnReselect(ISelectable newTarget)
 	{
@@ -349,15 +352,17 @@ public class PlayerController : ControllerBase, IFunctionable
         SetDragGuideActivate(false);
         TileManager.SetCharacterInput(SelectedCharacter);
         OpenCharacterClickInfo(SelectedCharacter);
+        OnPlayerSelectCharacter?.Invoke(SelectedCharacter);
     }
 
-	protected override void OnUnselect(ISelectable oldTarget)
+    protected override void OnUnselect(ISelectable oldTarget)
 	{
 		base.OnUnselect(oldTarget);
 		TileManager.EndInput();
         SetDragGuideActivate(false);
         UIManager.ClaimCloseUI(UIType.CharacterClickInfo);
-	}
+        OnPlayerSelectCharacter?.Invoke(SelectedCharacter);
+    }
 
     public virtual void OnCommandCanceled()
     {

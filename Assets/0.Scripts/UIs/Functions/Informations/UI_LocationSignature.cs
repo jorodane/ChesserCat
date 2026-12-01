@@ -19,11 +19,13 @@ public class UI_LocationSignature : UIBase
         {
             CameraManager.OnCameraPositionChanged -= LocationHorizontalUpdate;
             CameraManager.OnCameraPositionChanged += LocationHorizontalUpdate;
+            calculatedPosition.y = 0;
         }
         else
         {
             CameraManager.OnCameraPositionChanged -= LocationVerticalUpdate;
             CameraManager.OnCameraPositionChanged += LocationVerticalUpdate;
+            calculatedPosition.x = 0;
         }
         TileManager.TileHoverEvent -= CheckTile;
         TileManager.TileHoverEvent += CheckTile;
@@ -45,13 +47,11 @@ public class UI_LocationSignature : UIBase
     void LocationHorizontalUpdate(Camera targetCamera = default, Vector3 newPosition = default)
     {
         calculatedPosition.x = TileManager.GetTileScreenPositionHorizontal(index).x;
-        calculatedPosition.y = 0;
         transform.position   = calculatedPosition;
     }
 
     void LocationVerticalUpdate(Camera targetCamera = default, Vector3 newPosition = default)
     {
-        calculatedPosition.x = 0;
         calculatedPosition.y = TileManager.GetTileScreenPositionVertical(index).y;
         transform.position   = calculatedPosition;
     }

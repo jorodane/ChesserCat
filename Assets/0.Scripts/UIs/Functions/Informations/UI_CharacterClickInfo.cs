@@ -1,5 +1,4 @@
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 public class UI_CharacterClickInfo : OpenableCharacterTargetUIBase, IControllerConnectable
 {

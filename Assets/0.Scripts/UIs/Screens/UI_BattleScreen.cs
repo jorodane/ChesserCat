@@ -8,7 +8,20 @@ public class UI_BattleScreen : UI_ScreenBase
     [SerializeField] UI_IngameAreaVisalizer ingameCover;
 	[SerializeField] Animator resultAnim;
 
-	void OnEnable()
+    public override void Registration(UIManager manager)
+    {
+        base.Registration(manager);
+        turnShower.Registration(UIManager.instance);
+        UIManager.ClaimSetUI(ingameCover, UIType.IngameCover);
+    }
+
+    public override void Unregistration(UIManager manager)
+    {
+        base.Unregistration(manager);
+        turnShower.Unregistration(UIManager.instance);
+    }
+
+    void OnEnable()
 	{
 		InputManager.OnCancel -= CancelMenu;
 		InputManager.OnCancel += CancelMenu;
@@ -18,17 +31,14 @@ public class UI_BattleScreen : UI_ScreenBase
 		BattleManager.OnBattleStart += OnBattleStart;
 		BattleManager.OnBattleEnd -= OnBattleEnd;
 		BattleManager.OnBattleEnd += OnBattleEnd;
-        turnShower.Registration(UIManager.instance);
-        UIManager.ClaimSetUI(ingameCover, UIType.IngameCover);
-	}
+    }
 
-	void OnDisable()
+    void OnDisable()
 	{
 		InputManager.OnCancel -= CancelMenu;
 		BattleManager.OnLocalPlayerControllerChanged -= OnLocalPlayerChanged;
 		BattleManager.OnBattleStart -= OnBattleStart;
 		BattleManager.OnBattleEnd -= OnBattleEnd;
-		turnShower.Unregistration(UIManager.instance);
 	}
 
 	public void CloseStageResult()

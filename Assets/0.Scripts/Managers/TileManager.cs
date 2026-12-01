@@ -144,7 +144,7 @@ public delegate void BoardSizeChangeEvent(int width, int height);
 
 public class TileManager : ManagerBase, ISavable<BoardSaveData>
 {
-    public readonly static Vector3    tileSize     = new (0.98f, 0.7f);
+    public readonly static Vector3    tileSize        = new (0.98f, 0.7f);
     public readonly static Vector2    boardPadding_LR = new (2.0f, 2.0f);
     public readonly static Vector2    boardPadding_UD = new (4.0f, 2.0f);
 

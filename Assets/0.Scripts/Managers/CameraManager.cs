@@ -487,6 +487,6 @@ public class CameraManager : ManagerBase
         currentEvent.RaycastAll(eventData, outResult);
     }
 
-    public static Vector3 GetScreenPosition(Vector3 worldPosition) => MainCamera.WorldToScreenPoint(worldPosition);
-    public static Vector3 GetWorldPosition(Vector3 screenPosition) => MainCamera.ScreenToWorldPoint(screenPosition);
+    public static Vector3 GetScreenPosition(Vector3 worldPosition) => MainCamera?.WorldToScreenPoint(worldPosition) ?? Vector3.zero;
+    public static Vector3 GetWorldPosition(Vector3 screenPosition) => MainCamera?.ScreenToWorldPoint(screenPosition) ?? Vector3.zero;
 }

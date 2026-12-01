@@ -44,10 +44,11 @@ public class UI_RowSignatureShower : UIBase
 		{
 			GameObject instance = ObjectManager.CreateObject(prefabName);
 			if (!instance) return;
-			instance.transform.SetParent(targetTransform, false);
+            Transform instTransform = instance.transform;
+            instTransform.SetParent(targetTransform, false);
 			if(instance.TryGetComponent(out UI_LocationSignature newSignature))
 			{
-				newSignature.SetIndex(instance.transform.GetSiblingIndex());
+				newSignature.SetIndex(instTransform.GetSiblingIndex());
 			}
 			--delta;
 		}

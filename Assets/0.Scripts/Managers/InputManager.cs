@@ -63,9 +63,6 @@ public class InputManager : ManagerBase
     public static event MouseMoveEvent OnMouseMove;
     public static event MouseHoverEvent OnMouseHover;
 
-    public static event CharacterEvent OnCharacterSelect;
-    public static void ClaimCharacter(CharacterBase value) => OnCharacterSelect?.Invoke(value);
-
     public static event ButtonEvent OnConfirm;
     public static void ClaimConfirm(bool value) => OnConfirm?.Invoke(value);
 

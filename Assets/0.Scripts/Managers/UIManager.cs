@@ -21,7 +21,7 @@ public class UIManager : ManagerBase
 
 	public static event PopUpEvent OnPopUp;
 	public static event UIToggleEvent<UIType> OnUIToggle;
-	public static event UIToggleEvent<ScreenType> OnScreenToggle;
+	public static event UIToggleEvent<ScreenType> OnScreenChanged;
 
 	readonly KeyValuePair<ScreenType, string>[] globalScreenArray =
 	{
@@ -188,9 +188,9 @@ public class UIManager : ManagerBase
 
 	protected UI_ScreenBase OpenScreen(ScreenType wantType)
 	{
-		screenModule?.CloseUI(CurrentScreen, OnScreenToggle);         //원래 있던 거 닫고
+		screenModule?.CloseUI(CurrentScreen, OnScreenChanged);         //원래 있던 거 닫고
 		_currentScreenType = wantType;  //이게 내 새로운 타입이다!
-		return screenModule?.OpenUI(wantType, OnScreenToggle);        //그리고 열기
+		return screenModule?.OpenUI(wantType, OnScreenChanged);        //그리고 열기
 	}
 
 	public static UI_ScreenBase ClaimOpenScreen(ScreenType wantType) => instance?.OpenScreen(wantType);

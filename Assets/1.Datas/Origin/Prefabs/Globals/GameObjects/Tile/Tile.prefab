@@ -336,7 +336,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TileBase
   hoverIcon: {fileID: 8681368436586545482}
-  socket: {fileID: 6833737190413551958}
+  objectSocket: {fileID: 6833737190413551958}
+  tempSocket: {fileID: 7291252557320549431}
   anim: {fileID: 7110727338908098096}
   renderBase: {fileID: 5006434160081998617}
   renderDeco: {fileID: 8857196080761963135}
@@ -345,13 +346,6 @@ MonoBehaviour:
   movableIcon: {fileID: 2359186331910281052}
   attackableIcon: {fileID: 5162166433179645474}
   tileText: {fileID: 837123374556198618}
-  defaultSocketPosition: {x: 0, y: -0.1, z: 0}
-  whiteColor: {r: 1, g: 1, b: 1, a: 1}
-  OddColor: {r: 0.8113208, g: 0.8113208, b: 0.8113208, a: 1}
-  attackPossibilityColor: {r: 1, g: 0.7137255, b: 0.72156864, a: 1}
-  attackableColor: {r: 0.9150943, g: 0.21150766, b: 0.22888033, a: 1}
-  baseColor: {r: 1, g: 1, b: 1, a: 1}
-  lastMoveColor: {r: 1, g: 0.79205453, b: 0, a: 1}
 --- !u!95 &7110727338908098096
 Animator:
   serializedVersion: 7
@@ -420,6 +414,37 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 0.75}
   m_EdgeRadius: 0
+--- !u!1 &4587231455581417538
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7291252557320549431}
+  m_Layer: 0
+  m_Name: TileTempSocket
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7291252557320549431
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4587231455581417538}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6833737190413551958}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5244077295494330693
 GameObject:
   m_ObjectHideFlags: 0
@@ -708,7 +733,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6833737190413551958}
   m_Layer: 0
-  m_Name: TileSocket
+  m_Name: TileObjectSocket
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -726,7 +751,8 @@ Transform:
   m_LocalPosition: {x: 0, y: -0.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 7291252557320549431}
   m_Father: {fileID: 2967983149399472016}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8635665224870428775

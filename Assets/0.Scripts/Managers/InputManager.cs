@@ -166,8 +166,8 @@ public class InputManager : ManagerBase
     static Vector3 _cursorWorldPosition;
     public static Vector3 CursorWorldPosition => _cursorWorldPosition;
 
-    static ISelectable _cursorHoverSelectable;
-    public static ISelectable CursorHoverSelectable => _cursorHoverSelectable;
+    static IHoverable _cursorHoverable;
+    public static IHoverable CursorHoverable => _cursorHoverable;
 
     static GameObject _cursorHoverObject;
     public static GameObject CursorHoverObject => _cursorHoverObject;
@@ -300,26 +300,26 @@ public class InputManager : ManagerBase
         //              3  3  1
         //              3  1  1
         GameObject lastHoverObject = _cursorHoverObject;
-        ISelectable lastHoverSelectable = _cursorHoverSelectable;
+        IHoverable lastHoverSelectable = _cursorHoverable;
 
         //음.. 위치를 잘 찾아왔군. 내놓아
         _cursorScreenDelta = screenPosition - CursorScreenPosition;
         _cursorScreenPosition = screenPosition;
         _cursorWorldPosition = worldPosition;
         _cursorHoverObject = firstObject;
-        _cursorHoverSelectable = firstObject?.GetComponent<ISelectable>();
-        if (_cursorHoverSelectable is not null)
+        _cursorHoverable = firstObject?.GetComponent<IHoverable>();
+        if (_cursorHoverable is not null)
         {
-            _cursorHoverObject = _cursorHoverSelectable.GetHoveredObject();
+            _cursorHoverObject = _cursorHoverable.GetHoveredObject();
             firstObject = _cursorHoverObject;
-            if (_cursorHoverObject)  _cursorHoverSelectable = _cursorHoverObject.GetComponent<ISelectable>() ?? _cursorHoverSelectable;
+            if (_cursorHoverObject)  _cursorHoverable = _cursorHoverObject.GetComponent<IHoverable>() ?? _cursorHoverable;
         }
         else _cursorHoverObject = firstObject;
 
-        SetGameObjectUnderCursor(lastHoverObject, lastHoverSelectable, _cursorHoverObject, _cursorHoverSelectable);
+        SetGameObjectUnderCursor(lastHoverObject, lastHoverSelectable, _cursorHoverObject, _cursorHoverable);
     }
 
-    public void SetGameObjectUnderCursor(GameObject originObject, ISelectable originSelectable, GameObject newObject, ISelectable newSelectable)
+    public void SetGameObjectUnderCursor(GameObject originObject, IHoverable originSelectable, GameObject newObject, IHoverable newSelectable)
     {
         //커서가 올라갔던 오브젝트가 1등 오브젝트랑 다르다!
         if (originObject != newObject)
@@ -333,17 +333,17 @@ public class InputManager : ManagerBase
 
     public void UnsetGameObjectUnderCursor()
     {
-        _cursorHoverSelectable?.MouseHoverExit();
+        _cursorHoverable?.MouseHoverExit();
         OnMouseHover?.Invoke(null, _cursorHoverObject);
-        _cursorHoverSelectable = null;
+        _cursorHoverable = null;
         _cursorHoverObject = null;
     }
 
     public void ResetGameObjectUnderCorsor()
     {
-        if (_cursorHoverSelectable is null) return;
-        _cursorHoverSelectable.MouseHoverExit();
-        _cursorHoverSelectable.MouseHoverEnter();
+        if (_cursorHoverable is null) return;
+        _cursorHoverable.MouseHoverExit();
+        _cursorHoverable.MouseHoverEnter();
         OnMouseHover?.Invoke(_cursorHoverObject, _cursorHoverObject);
     }
 

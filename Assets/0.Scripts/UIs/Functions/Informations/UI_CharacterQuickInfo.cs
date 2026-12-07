@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class UI_CharacterQuickInfo : CharacterTargetUIBase, ISelectable, IPointerEnterHandler, IPointerExitHandler
+public class UI_CharacterQuickInfo : CharacterTargetUIBase, IHoverable, IPointerEnterHandler, IPointerExitHandler
 {
 	[SerializeField] TextMeshProUGUI nameText;
 	[SerializeField] TextMeshProUGUI numberText;
@@ -61,10 +61,6 @@ public class UI_CharacterQuickInfo : CharacterTargetUIBase, ISelectable, IPointe
     public void MouseHoverEnter() {  }
 
     public void MouseHoverExit() {  }
-
-    public bool Select(ControllerBase from) => ConnectedCharacter.Select(from);
-
-    public bool Unselect(ControllerBase from) => true;
 
     public GameObject GetHoveredObject() => ConnectedCharacter.gameObject;
 

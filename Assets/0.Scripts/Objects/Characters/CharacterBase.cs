@@ -32,7 +32,7 @@ public delegate void DamageEvent(in DamageStruct info);
 public delegate void RestoreEvent(in RestoreStruct info);
 public delegate void NameChangeEvent(in string newName);
 
-public partial class CharacterBase : ObjectBase, ISelectable, IFunctionable, ISavable<CharacterSaveData>, IIdentificatable
+public partial class CharacterBase : ObjectBase, ISelectable, IHoverable, IFunctionable, ISavable<CharacterSaveData>, IIdentificatable
 {
     public event HoverEvent OnHovered;
     public event OutEvent OnOuted;

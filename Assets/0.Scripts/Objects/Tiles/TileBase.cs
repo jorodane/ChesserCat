@@ -15,10 +15,11 @@ public enum TileHighlightType
     Attackable  = 1 << 4, 
 }
 
-public class TileBase : MonoBehaviour, ISelectable, ISavable<TileSaveData>
+public class TileBase : MonoBehaviour, ISelectable, IHoverable, ISavable<TileSaveData>
 {
 	[SerializeField] GameObject hoverIcon;
-	[SerializeField] Transform socket;
+	[SerializeField] Transform objectSocket;
+	[SerializeField] Transform tempSocket;
 	[SerializeField] Animator anim;
 	[SerializeField] SpriteRenderer renderBase;
 	[SerializeField] SpriteRenderer renderDeco;
@@ -86,6 +87,11 @@ public class TileBase : MonoBehaviour, ISelectable, ISavable<TileSaveData>
 		}
 		hoverIcon.SetActive(false);
         currentHighlight = TileHighlightType.None;
+
+        foreach(Transform currentTransform in tempSocket)
+        {
+            ObjectManager.DestroyObject(currentTransform.gameObject);
+        }
     }
 
 	public void SetOriginLocation(in Vector3Int location)
@@ -169,7 +175,7 @@ public class TileBase : MonoBehaviour, ISelectable, ISavable<TileSaveData>
 		}
 		else SetVisual(renderWallDeco, null);
 
-		socket.localPosition = resultOffset;
+		objectSocket.localPosition = resultOffset;
 	}
 
 	void SetVisual(SpriteRenderer targetRender, Sprite newSprite)
@@ -205,7 +211,30 @@ public class TileBase : MonoBehaviour, ISelectable, ISavable<TileSaveData>
         SetVisual(_originInfo);
 	}
 
-	public void UnsetObject()
+    public bool SetObject(GameObject newObject)
+    {
+        if (newObject)
+        {
+            Transform newTransform = newObject.transform;
+            newTransform.SetParent(objectSocket);
+            newTransform.localPosition = Vector3.zero;
+            newTransform.localScale = Vector3.one;
+
+            if (newObject.TryGetComponent(out _info.characterOnTile)) _info.placeableOnTile = _info.characterOnTile;
+            else if (newObject.TryGetComponent(out _info.nonCharacterOnTile)) _info.placeableOnTile = _info.nonCharacterOnTile;
+            else newObject.TryGetComponent(out _info.placeableOnTile);
+            if (_info.placeableOnTile is not null) _info.placeableOnTile.PlaceOnTile(Info, this);
+            anim.SetBool("HasObject", true);
+        }
+        else
+        {
+            UnsetObject();
+        }
+        _info.objectOnTile = newObject;
+        return true;
+    }
+
+    public void UnsetObject()
     {
         GameObject oldObject = Info.objectOnTile;
         _info.characterOnTile = null;
@@ -227,31 +256,23 @@ public class TileBase : MonoBehaviour, ISelectable, ISavable<TileSaveData>
         anim.SetBool("HasObject", false);
     }
 
-
-    public bool SetObject(GameObject newObject)
+    public void AddTempObject(GameObject newObject)
     {
-		if(newObject)
-		{
-			Transform newTransform = newObject.transform;
-			newTransform.SetParent(socket);
-			newTransform.localPosition = Vector3.zero;
-			newTransform.localScale = Vector3.one;
+        if(!newObject || !tempSocket) return;
 
-			if (newObject.TryGetComponent(out _info.characterOnTile)) _info.placeableOnTile = _info.characterOnTile;
-			else if (newObject.TryGetComponent(out _info.nonCharacterOnTile)) _info.placeableOnTile = _info.nonCharacterOnTile;
-			else newObject.TryGetComponent(out _info.placeableOnTile);
-			if (_info.placeableOnTile is not null) _info.placeableOnTile.PlaceOnTile(Info, this);
-			anim.SetBool("HasObject", true);
-		}
-		else
-		{
-			UnsetObject();
-		}
-		_info.objectOnTile = newObject;
-		return true;
-	}
+        newObject.transform.SetParent(tempSocket);
+    }
 
-	public Vector3 GetSocketPosition() => socket ? socket.position : transform.position;
+    public void AddTempObject(GameObject newObject, Vector3 offset)
+    {
+        if (!newObject || !tempSocket) return;
+
+        newObject.transform.SetParent(tempSocket);
+        newObject.transform.localPosition = offset;
+    }
+
+
+    public Vector3 GetSocketPosition() => objectSocket ? objectSocket.position : transform.position;
 
 	public void SetColor(Color newColor)
 	{
@@ -346,13 +367,6 @@ public class TileBase : MonoBehaviour, ISelectable, ISavable<TileSaveData>
 		hoverIcon.SetActive(false);
 	}
 
-	public bool Select(ControllerBase from)
-	{
-		return true;
-	}
-
-	public bool Unselect(ControllerBase from)
-	{
-		return true;
-	}
+    public bool Select(ControllerBase from) => true;
+    public bool Unselect(ControllerBase from) => true;
 }

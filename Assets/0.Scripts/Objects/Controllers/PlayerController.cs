@@ -218,15 +218,15 @@ public class PlayerController : ControllerBase, IFunctionable
 				{
 					Unselect(SelectedCharacter);
 				}
-				else if (InputManager.CursorHoverSelectable is not null)
+				else if (InputManager.CursorHoverable is not null)
 				{
-					Select(InputManager.CursorHoverSelectable);
+					Select(InputManager.CursorHoverable as ISelectable);
 					SetDragGuideActivate(true);
 				}
 			}
 			else
 			{
-				Select(InputManager.CursorHoverSelectable);
+				Select(InputManager.CursorHoverable as ISelectable);
 				SetDragGuideActivate(true);
 			}
 		}

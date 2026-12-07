@@ -25,6 +25,7 @@ public class Objective_PlaceOnTile : ObjectiveBase
                 {
                     GameObject instance = ObjectManager.CreateObject(highlightPrefab, targetTile.transform);
                     effectInstances[i] = instance;
+                    targetTile.AddTempObject(instance);
                     instance.SetActive(false);
                 }
             }

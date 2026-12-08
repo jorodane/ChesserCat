@@ -191,7 +191,7 @@ public class BattleManager : ManagerBase, ISavable<BattleSaveData>
         players ??= new List<ControllerBase>();
 		InputManager.OnTileEditMode -= ToggleTileEdit;
 		InputManager.OnTileEditMode += ToggleTileEdit;
-		yield return null;
+        yield return null;
 	}
 
 	protected override void OnDisconnected()

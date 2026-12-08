@@ -134,7 +134,7 @@ public class UI_MapWindow : OpenableUIBase, IScrollHandler, IDragHandler
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (InputManager.IsCursorPress_Left)
+        if (InputManager.IsCursorPress_Left || InputManager.IsCursorPress_Right || InputManager.IsCursorPress_Wheel)
         {
             MoveWorldPosition(InputManager.CursorScreenDelta);
         }

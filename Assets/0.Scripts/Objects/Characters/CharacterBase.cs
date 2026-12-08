@@ -309,13 +309,15 @@ public partial class CharacterBase : ObjectBase, ISelectable, IHoverable, IFunct
 
 	public void MouseHoverEnter()
 	{
+        if (ChatEvents.isMainChatMode) return;
 		OnHovered?.Invoke(true);
 	}
 
 	public void MouseHoverExit()
 	{
+        if (ChatEvents.isMainChatMode) return;
 		OnHovered?.Invoke(false);
-	}
+    }
 
 	public bool Select(ControllerBase from)
 	{

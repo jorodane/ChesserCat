@@ -1,4 +1,4 @@
-<Solution>
-  <Project Path="Assembly-CSharp.csproj" Id="9038b726-be6f-b492-d5d9-eae95d2fa32f" />
-  <Project Path="AllIn1SpriteShaderAssembly.csproj" Id="237936a9-3b8b-6975-fa0d-8fd0b10070c7" />
+﻿<Solution>
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="AllIn1SpriteShaderAssembly.csproj" />
 </Solution>

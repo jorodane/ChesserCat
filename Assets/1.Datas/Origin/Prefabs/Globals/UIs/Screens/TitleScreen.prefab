@@ -1434,11 +1434,24 @@ PrefabInstance:
       propertyPath: m_Navigation.m_WrapAround
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2657060166024196201, guid: 08c939989ddf4514ebf5da93e517dd2d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3088557540659834401}
+    - target: {fileID: 2657060166024196201, guid: 08c939989ddf4514ebf5da93e517dd2d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: FromBeginning
+      objectReference: {fileID: 0}
+    - target: {fileID: 2657060166024196201, guid: 08c939989ddf4514ebf5da93e517dd2d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UI_TitleScreen, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 6919828691603621894, guid: 08c939989ddf4514ebf5da93e517dd2d, type: 3}
       propertyPath: m_Name
       value: BeginningButton
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2287565381319567898, guid: 08c939989ddf4514ebf5da93e517dd2d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

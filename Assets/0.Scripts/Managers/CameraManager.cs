@@ -133,6 +133,7 @@ public class CameraManager : ManagerBase
 
     public const float defaultCameraSize = 5;
     public static float cameraInitialSize = defaultCameraSize;
+    public static float cameraCurrentSize = cameraInitialSize;
 
     public readonly static Vector3 defaultCameraOffset = Vector3.back * 10.0f;
     public readonly static Vector3 defaultCameraPosition = defaultCameraOffset;
@@ -176,9 +177,13 @@ public class CameraManager : ManagerBase
 
 	public void ActivateCameraFunctions()
 	{
+        InputManager.OnMouseDeltaChanged -= OnWheelMove;
+        InputManager.OnMouseDeltaChanged += OnWheelMove;
+        InputManager.OnMouseWheelButton -= OnWheelButton;
+        InputManager.OnMouseWheelButton += OnWheelButton;
 		InputManager.OnCameraMove -= CameraMoveInput;
 		InputManager.OnCameraMove += CameraMoveInput;
-		InputManager.OnCameraZoom -= CameraZoomInput;
+        InputManager.OnCameraZoom -= CameraZoomInput;
 		InputManager.OnCameraZoom += CameraZoomInput;
 		InputManager.OnCameraReset -= CameraResetInput;
 		InputManager.OnCameraReset += CameraResetInput;
@@ -188,9 +193,11 @@ public class CameraManager : ManagerBase
 	}
 	public void DeactivateCameraFunctions()
 	{
+        InputManager.OnMouseDeltaChanged -= OnWheelMove;
+        InputManager.OnMouseWheelButton -= OnWheelButton;
 		InputManager.OnCameraMove -= CameraMoveInput;
 		InputManager.OnCameraZoom -= CameraZoomInput;
-		InputManager.OnCameraReset -= CameraResetInput;
+        InputManager.OnCameraReset -= CameraResetInput;
 
 		GameManager.OnUpdateManager -= CameraMoveUpdateByInput;
 	}
@@ -210,6 +217,16 @@ public class CameraManager : ManagerBase
 	void CameraMoveInput(Vector2 value)
     {
         cameraMoveDirection = value.normalized;
+    }
+
+    void OnWheelMove(Vector2 value)
+    {
+        if(InputManager.IsCursorPress_Wheel) cameraMoveDirection = -0.05f * cameraCurrentSize * value;
+    }
+
+    void OnWheelButton(bool value)
+    {
+        if (!value) cameraMoveDirection = Vector2.zero;
     }
 
     void CameraMoveUpdateByInput(float deltaTime)
@@ -252,8 +269,8 @@ public class CameraManager : ManagerBase
 	void CameraZoom(float wantSize, in Vector3 pivot)
     {
         float result = CameraPrepareZoom(wantSize, pivot, out Vector3 cameraPositionResult);
-        MainCamera.orthographicSize = result;
-		SetCameraPosition(cameraPositionResult);
+        MainCamera.orthographicSize = cameraCurrentSize = result;
+        SetCameraPosition(cameraPositionResult);
 	}
 
 	private void CameraUnlock(bool immediately)

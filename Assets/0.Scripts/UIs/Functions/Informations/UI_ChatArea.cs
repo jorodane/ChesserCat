@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 
@@ -59,7 +61,11 @@ public class UI_ChatArea : UIBase
     public void OnMainChatStart()
 	{
 		InputManager.ClaimSelectByCharacter(null);
-		InputManager.OnConfirm -= OnConfirm;
+        InputManager.OnMouseLeftButton -= OnClick;
+        InputManager.OnMouseLeftButton += OnClick;
+        InputManager.OnMouseRightButton -= OnClick;
+        InputManager.OnMouseRightButton += OnClick;
+        InputManager.OnConfirm -= OnConfirm;
 		InputManager.OnConfirm += OnConfirm;
 		InputManager.OnGoFirstTurn -= OnFirst;
 		InputManager.OnGoFirstTurn += OnFirst;
@@ -77,7 +83,9 @@ public class UI_ChatArea : UIBase
 	{
 		if (!ChatEvents.isMainChatMode) return;
 		ChatEvents.isMainChatMode = false;
-		InputManager.OnConfirm -= OnConfirm;
+        InputManager.OnMouseLeftButton -= OnClick;
+        InputManager.OnMouseRightButton -= OnClick;
+        InputManager.OnConfirm -= OnConfirm;
 		InputManager.OnGoFirstTurn -= OnFirst;
 		InputManager.OnGoNextTurn -= OnNext;
 		InputManager.OnGoPrevTurn -= OnPrev;
@@ -85,7 +93,7 @@ public class UI_ChatArea : UIBase
 		if (chatScreen) chatScreen.raycastTarget = ChatEvents.isMainChatMode;
     }
 
-	UI_ChatBubble GetBubble(GameObject from)
+    UI_ChatBubble GetBubble(GameObject from)
 	{
 		if (!from) return null;
 		if (bubbleDictionary.TryGetValue(from, out UI_ChatBubble targetBubble)) return targetBubble;
@@ -117,6 +125,13 @@ public class UI_ChatArea : UIBase
 		return targetBubble;
 	}
 
+
+    void OnClick(bool value, Vector2 screenPosition, Vector3 worldPosition)
+    {
+        if (InputManager.CursorHoverObject != gameObject) return;
+        OnConfirm(value);
+    }
+
     void OnConfirm(bool value)
     {
         if (!value || GameManager.IsPaused) return;
@@ -130,7 +145,6 @@ public class UI_ChatArea : UIBase
 	public void OnNext(bool value) => NextMainChatSequence();
 	public void OnPrev(bool value) => PrevMainChatSequence();
 	public void OnSkip(bool value) => Skip();
-	//public void Skip() => SetMainChatIndex((mainChatSequence?.Count - 1) ?? 0);
 	public void Skip() => EndMainChatSequence(true);
 
 	void OnBubbleDestroy(GameObject oldObject)

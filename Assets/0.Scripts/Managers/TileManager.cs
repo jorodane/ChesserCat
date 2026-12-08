@@ -212,11 +212,22 @@ public class TileManager : ManagerBase, ISavable<BoardSaveData>
         CreateTileSet(data);
     }
 
+    public static void ClaimLoadData(in BoardSaveData data) => GameManager.Tile?.LoadData(data);
+
 	public void LoadBoard(BoardBase board)
 	{
 		ResetAll();
 		CreateTileSet(board);
 	}
+
+    public static void ClaimLoadBoard(BoardBase board) => GameManager.Tile?.LoadBoard(board);
+
+    public void LoadStage(StageBase stage)
+    {
+        ResetAll();
+        CreateTileSet(stage);
+    }
+    public static void ClaimLoadStage(StageBase stage) => GameManager.Tile?.LoadStage(stage);
 
     protected override IEnumerator OnConnected(GameManager newManager)
 	{
@@ -309,7 +320,13 @@ public class TileManager : ManagerBase, ISavable<BoardSaveData>
 		CreateTileSet(board.MakeSaveData());
 	}
 
-	public void CreateTileSet(in BoardSaveData data)
+    public void CreateTileSet(StageBase stage)
+    {
+        if (!stage) return;
+        CreateTileSet(stage.GetBoard());
+    }
+
+    public void CreateTileSet(in BoardSaveData data)
     {
         int LengthX = data.boardSize.x;
         int LengthY = data.boardSize.y;

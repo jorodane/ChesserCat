@@ -81,7 +81,7 @@ public class SaveManager : ManagerBase
 
     void LoadData(BattleSaveData data)
     {
-		GameManager.Tile?.LoadData(data.stage.boardData);
+		TileManager.ClaimLoadData(data.stage.boardData);
 		BattleManager.ClaimStartBattleFromData(data);
     }
 

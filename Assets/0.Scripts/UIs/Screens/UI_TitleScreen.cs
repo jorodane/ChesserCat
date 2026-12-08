@@ -17,4 +17,16 @@ public class UI_TitleScreen : UI_ScreenBase
 	{
 		UIManager.ClaimToggleUI(UIType.GameQuit);
 	}
+
+    public void FromBeginning()
+    {
+        UIManager.ClaimOpenScreen(ScreenType.Battle, ScreenChangeType.SlideChanger, StartBeginningStage);
+    }
+
+    void StartBeginningStage()
+    {
+        StageBase beginningStage = DataManager.LoadDataFile<StageBase>("TheBeginning");
+        TileManager.ClaimLoadStage(beginningStage);
+        BattleManager.ClaimStartBattleFromStage(beginningStage);
+    }
 }

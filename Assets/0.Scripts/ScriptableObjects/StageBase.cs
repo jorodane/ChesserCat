@@ -40,6 +40,8 @@ public class StageBase : ScriptableObject, ISavable<StageSaveData>
 		
 	};
 
+    public BoardBase GetBoard() => string.IsNullOrEmpty(boardID) ? null : DataManager.LoadDataFile<BoardBase>(boardID);
+
 	public string GetStageName() => stageName;
 	public string GetStageDetail() => stageDetail;
 

@@ -47,8 +47,6 @@ public class PlayerController : ControllerBase, IFunctionable
         InputManager.OnMouseLeftButton += SelectUnderCursor;
         InputManager.OnMouseRightButton -= GuideUnderCursor;
         InputManager.OnMouseRightButton += GuideUnderCursor;
-		InputManager.OnMouseDeltaChanged -= CameraMoveWithWheel;
-		InputManager.OnMouseDeltaChanged += CameraMoveWithWheel;
         InputManager.OnMouseMove -= CheckTileUnderCursor;
         InputManager.OnMouseMove += CheckTileUnderCursor;
         InputManager.OnCommandResetGuide -= GuideReset;
@@ -77,7 +75,6 @@ public class PlayerController : ControllerBase, IFunctionable
     {
         InputManager.OnMouseLeftButton -= SelectUnderCursor;
         InputManager.OnMouseRightButton -= GuideUnderCursor;
-		InputManager.OnMouseDeltaChanged -= CameraMoveWithWheel;
         InputManager.OnMouseMove -= CheckTileUnderCursor;
 		InputManager.OnCommandResetGuide -= GuideReset;
         InputManager.OnSelectByNumber -= SelectByNumber;
@@ -154,12 +151,6 @@ public class PlayerController : ControllerBase, IFunctionable
         if(value) OpenCharacterClickInfo(value);
 		lastSelected = Characters?.FindIndex(0, target => target == value) ?? -1;
     }
-
-	void CameraMoveWithWheel(Vector2 value)
-	{
-		if (!InputManager.IsCursorPress_Wheel) return;
-		InputManager.ClaimCameraMove(-value);
-	}
 
 	void CheckTileUnderCursor(Vector2 screenPosition, Vector3 worldPosition)
     {

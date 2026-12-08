@@ -358,11 +358,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2143186689274382216, guid: aea659e9c65918d4a8736cc4f4bf1b71, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2143186689274382216, guid: aea659e9c65918d4a8736cc4f4bf1b71, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2143186689274382216, guid: aea659e9c65918d4a8736cc4f4bf1b71, type: 3}
       propertyPath: m_LocalScale.x
@@ -374,7 +374,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2143186689274382216, guid: aea659e9c65918d4a8736cc4f4bf1b71, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -500
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4120681261728543972, guid: aea659e9c65918d4a8736cc4f4bf1b71, type: 3}
       propertyPath: m_Pivot.x
@@ -464,6 +464,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4120681261728543972, guid: aea659e9c65918d4a8736cc4f4bf1b71, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6741841641002830180, guid: aea659e9c65918d4a8736cc4f4bf1b71, type: 3}
       propertyPath: m_Pivot.x
       value: 1
@@ -508,7 +512,8 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4877899080673884958, guid: aea659e9c65918d4a8736cc4f4bf1b71, type: 3}
     m_RemovedGameObjects:
     - {fileID: 4186962175420171852, guid: aea659e9c65918d4a8736cc4f4bf1b71, type: 3}
     m_AddedGameObjects: []

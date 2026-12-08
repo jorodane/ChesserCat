@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Timeline.Actions;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -61,8 +60,11 @@ public class InputManager : ManagerBase
         OnMouseRightButton?.Invoke(value, _cursorScreenPosition, _cursorWorldPosition);
     }
     public static event ButtonEvent OnMouseWheelButton;
-    public static void ClaimMouseWheel(bool value) => OnMouseWheelButton?.Invoke(value);
-
+    public static void ClaimMouseWheel(bool value)
+	{
+        _isCursorPress_Wheel = value;
+        OnMouseWheelButton?.Invoke(value);
+    }
     public static event VectorEvent OnMouseDeltaChanged;
 
     public static event MouseMoveEvent OnMouseMove;
@@ -99,8 +101,12 @@ public class InputManager : ManagerBase
     public static void ClaimSelectNext(bool value) => OnSelectNext?.Invoke(value);
 
     public static event VectorEvent OnCameraMove;
-    public static event AxisEvent  OnCameraZoom;
-    public static event ButtonEvent OnCameraReset;
+	public static void ClaimCameraMove(Vector2 value) => OnCameraMove?.Invoke(value);
+
+	public static event AxisEvent  OnCameraZoom;
+	public static void ClaimCameraZoom(float value) => OnCameraZoom?.Invoke(value);
+
+	public static event ButtonEvent OnCameraReset;
     public static void ClaimCameraReset(bool value) => OnCameraReset?.Invoke(value);
 
     public static event NumberEvent OnSelectByNumber;
@@ -177,8 +183,10 @@ public class InputManager : ManagerBase
     public static bool IsCursorPress_Left => _isCursorPress_Left;
     static bool _isCursorPress_Right;
     public static bool IsCursorPress_Right => _isCursorPress_Right;
+	static bool _isCursorPress_Wheel;
+	public static bool IsCursorPress_Wheel => _isCursorPress_Wheel;
 
-    static bool _isCursorHoverOnUI;
+	static bool _isCursorHoverOnUI;
     public static bool IsCursorHoverOnUI => _isCursorHoverOnUI;
 
 
@@ -388,8 +396,8 @@ public class InputManager : ManagerBase
         InitializeAction("MouseRightButton", (context) => ClaimMouseRight(true)
                                            , (context) => ClaimMouseRight(false));
 
-        InitializeAction("MouseWheelButton", (context) => OnMouseWheelButton(true)
-                                           , (context) => OnMouseWheelButton(false));
+        InitializeAction("MouseWheelButton", (context) => ClaimMouseWheel(true)
+                                           , (context) => ClaimMouseWheel(false));
 
         InitializeAction("MouseDelta", (context) => OnMouseDeltaChanged?.Invoke(GetInputValue<Vector2>(context))
                                      , (context) => OnMouseDeltaChanged?.Invoke(Vector2.zero));
@@ -410,10 +418,10 @@ public class InputManager : ManagerBase
         InitializeAction("SelectPrev", (context) => ClaimSelectPrev(true));
         InitializeAction("SelectNext", (context) => ClaimSelectNext(true));
 
-        InitializeAction("CameraMove", (context) => OnCameraMove?.Invoke(GetInputValue<Vector2>(context))
-                                     , (context) => OnCameraMove?.Invoke(Vector2.zero));
-        InitializeAction("CameraZoom", (context) => OnCameraZoom?.Invoke(GetInputValue<float>(context))
-                                     , (context) => OnCameraZoom?.Invoke(0));
+        InitializeAction("CameraMove", (context) => ClaimCameraMove(GetInputValue<Vector2>(context))
+                                     , (context) => ClaimCameraMove(Vector2.zero));
+        InitializeAction("CameraZoom", (context) => ClaimCameraZoom(GetInputValue<float>(context))
+                                     , (context) => ClaimCameraZoom(0));
         InitializeAction("CameraReset", (context) => ClaimCameraReset(true));
 
 

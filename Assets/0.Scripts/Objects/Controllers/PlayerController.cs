@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -46,6 +47,8 @@ public class PlayerController : ControllerBase, IFunctionable
         InputManager.OnMouseLeftButton += SelectUnderCursor;
         InputManager.OnMouseRightButton -= GuideUnderCursor;
         InputManager.OnMouseRightButton += GuideUnderCursor;
+		InputManager.OnMouseDeltaChanged -= CameraMoveWithWheel;
+		InputManager.OnMouseDeltaChanged += CameraMoveWithWheel;
         InputManager.OnMouseMove -= CheckTileUnderCursor;
         InputManager.OnMouseMove += CheckTileUnderCursor;
         InputManager.OnCommandResetGuide -= GuideReset;
@@ -74,8 +77,9 @@ public class PlayerController : ControllerBase, IFunctionable
     {
         InputManager.OnMouseLeftButton -= SelectUnderCursor;
         InputManager.OnMouseRightButton -= GuideUnderCursor;
+		InputManager.OnMouseDeltaChanged -= CameraMoveWithWheel;
         InputManager.OnMouseMove -= CheckTileUnderCursor;
-        InputManager.OnCommandResetGuide -= GuideReset;
+		InputManager.OnCommandResetGuide -= GuideReset;
         InputManager.OnSelectByNumber -= SelectByNumber;
         InputManager.OnSelectByCharacter -= SelectByCharacter;
         InputManager.OnSelectNext -= SelectNext;
@@ -151,8 +155,13 @@ public class PlayerController : ControllerBase, IFunctionable
 		lastSelected = Characters?.FindIndex(0, target => target == value) ?? -1;
     }
 
+	void CameraMoveWithWheel(Vector2 value)
+	{
+		if (!InputManager.IsCursorPress_Wheel) return;
+		InputManager.ClaimCameraMove(-value);
+	}
 
-    void CheckTileUnderCursor(Vector2 screenPosition, Vector3 worldPosition)
+	void CheckTileUnderCursor(Vector2 screenPosition, Vector3 worldPosition)
     {
         Vector3Int tilePosition = TileManager.GetTileCellPosition(worldPosition);
         if (tilePosition != lastHoveredTilePosition)

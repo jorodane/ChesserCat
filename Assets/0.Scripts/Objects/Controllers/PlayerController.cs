@@ -151,6 +151,7 @@ public class PlayerController : ControllerBase, IFunctionable
 		lastSelected = Characters?.FindIndex(0, target => target == value) ?? -1;
     }
 
+
     void CheckTileUnderCursor(Vector2 screenPosition, Vector3 worldPosition)
     {
         Vector3Int tilePosition = TileManager.GetTileCellPosition(worldPosition);
@@ -161,7 +162,7 @@ public class PlayerController : ControllerBase, IFunctionable
         }
     }
 
-    void SetTileCursor(Vector3Int lastTile, Vector3Int currentTile)
+    void SetTileCursor(in Vector3Int lastTile, in Vector3Int currentTile)
     {
 		if (IsControlFailed()) return;
         if (UIManager.ClaimCheckOpen(UIType.CharacterClickInfo)) return;

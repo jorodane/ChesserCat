@@ -21,10 +21,6 @@ public class SaveManager : ManagerBase
         InputManager.OnQuickSave += QuickSave;
         InputManager.OnQuickLoad -= QuickLoad;
         InputManager.OnQuickLoad += QuickLoad;
-        InputManager.OnClassicLoad -= LoadClassicChess;
-        InputManager.OnClassicLoad += LoadClassicChess;
-        InputManager.OnCliffLoad -= LoadCliffChess;
-        InputManager.OnCliffLoad += LoadCliffChess;
         yield return null;
 	}
 
@@ -32,8 +28,6 @@ public class SaveManager : ManagerBase
 	{
         InputManager.OnQuickSave -= QuickSave;
         InputManager.OnQuickLoad -= QuickLoad;
-        InputManager.OnClassicLoad -= LoadClassicChess;
-        InputManager.OnCliffLoad -= LoadCliffChess;
 	}
 
 	IEnumerator Initialize()

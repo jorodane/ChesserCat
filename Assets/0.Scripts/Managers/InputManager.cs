@@ -60,6 +60,11 @@ public class InputManager : ManagerBase
         _isCursorPress_Right = value;
         OnMouseRightButton?.Invoke(value, _cursorScreenPosition, _cursorWorldPosition);
     }
+    public static event ButtonEvent OnMouseWheelButton;
+    public static void ClaimMouseWheel(bool value) => OnMouseWheelButton?.Invoke(value);
+
+    public static event VectorEvent OnMouseDeltaChanged;
+
     public static event MouseMoveEvent OnMouseMove;
     public static event MouseHoverEvent OnMouseHover;
 
@@ -115,10 +120,6 @@ public class InputManager : ManagerBase
     public static void ClaimQuickSave(bool value) => OnQuickSave?.Invoke(value);
     public static event ButtonEvent OnQuickLoad;
     public static void ClaimQuickLoad(bool value) => OnQuickLoad?.Invoke(value);
-    public static event ButtonEvent OnClassicLoad;
-    public static void ClaimClassicLoad(bool value) => OnClassicLoad?.Invoke(value);
-	public static event ButtonEvent OnCliffLoad;
-	public static void ClaimCliffLoad(bool value) => OnCliffLoad?.Invoke(value);
 
 	public static event ButtonEvent OnInventory;
     public static void ClaimInventory(bool value) => OnInventory?.Invoke(value);
@@ -387,6 +388,13 @@ public class InputManager : ManagerBase
         InitializeAction("MouseRightButton", (context) => ClaimMouseRight(true)
                                            , (context) => ClaimMouseRight(false));
 
+        InitializeAction("MouseWheelButton", (context) => OnMouseWheelButton(true)
+                                           , (context) => OnMouseWheelButton(false));
+
+        InitializeAction("MouseDelta", (context) => OnMouseDeltaChanged?.Invoke(GetInputValue<Vector2>(context))
+                                     , (context) => OnMouseDeltaChanged?.Invoke(Vector2.zero));
+        
+
         InitializeAction("ShowStatus", (context) => ClaimShowStatus(true)
                                      , (context) => ClaimShowStatus(false));
 
@@ -412,8 +420,6 @@ public class InputManager : ManagerBase
         InitializeAction("TileEditMode", (context) => ClaimTileEditMode(true));
         InitializeAction("QuickSave", (context) => ClaimQuickSave(true));
         InitializeAction("QuickLoad", (context) => ClaimQuickLoad(true));
-        InitializeAction("ClassicLoad", (context) => ClaimClassicLoad(true));
-        InitializeAction("CliffLoad", (context) => ClaimCliffLoad(true));
 
         InitializeAction("Inventory", (context) => ClaimInventory(true));
         InitializeAction("RaidParty", (context) => ClaimRaidParty(true));

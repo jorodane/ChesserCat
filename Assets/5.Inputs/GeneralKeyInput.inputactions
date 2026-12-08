@@ -79,6 +79,24 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "MouseWheelButton",
+                    "type": "Button",
+                    "id": "f7d623cb-ebbf-4aec-ab42-6ffc3284820c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "MouseDelta",
+                    "type": "Value",
+                    "id": "e9f68d95-f1cd-4470-b1c9-21debf1d16ac",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
                     "name": "ShowStatus",
                     "type": "Button",
                     "id": "eb572a0a-9d64-42d0-ba0f-eebc41ac15b8",
@@ -358,24 +376,6 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "ClassicLoad",
-                    "type": "Button",
-                    "id": "bf095b9f-ab8d-49b5-9765-729a3fb2e822",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "CliffLoad",
-                    "type": "Button",
-                    "id": "523c08fb-a4ec-4a36-9fcb-02116e1b8210",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "TileEditMode",
                     "type": "Button",
                     "id": "f739422f-ab2c-4120-a3ba-fbf0d0d0b8de",
@@ -528,61 +528,6 @@
                     "action": "Confirm",
                     "isComposite": false,
                     "isPartOfComposite": false
-                },
-                {
-                    "name": "Wasd",
-                    "id": "00d98f54-a5b5-4088-a8a9-725b2e848238",
-                    "path": "2DVector",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "CameraMove",
-                    "isComposite": true,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "up",
-                    "id": "836edfea-0919-487a-9e62-dd7844bae1a2",
-                    "path": "<Keyboard>/upArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "CameraMove",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "down",
-                    "id": "f8675e36-a0e0-4675-bed4-43bf27a678ee",
-                    "path": "<Keyboard>/downArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "CameraMove",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "left",
-                    "id": "0918c901-197d-443a-a626-c68e23f14070",
-                    "path": "<Keyboard>/leftArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "CameraMove",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "right",
-                    "id": "28ee1d37-5e73-417b-8fc8-792e62b1f874",
-                    "path": "<Keyboard>/rightArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "CameraMove",
-                    "isComposite": false,
-                    "isPartOfComposite": true
                 },
                 {
                     "name": "",
@@ -906,7 +851,7 @@
                 {
                     "name": "",
                     "id": "7f7b8f23-21d5-49cc-9e2c-854b876da7ca",
-                    "path": "<Keyboard>/c",
+                    "path": "<Keyboard>/rightArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -917,7 +862,7 @@
                 {
                     "name": "",
                     "id": "5a0763b6-9f89-420c-ae05-76752758d585",
-                    "path": "<Keyboard>/v",
+                    "path": "<Keyboard>/downArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -928,7 +873,7 @@
                 {
                     "name": "",
                     "id": "5c014fdc-a643-4fbd-ad75-896be7dec2fb",
-                    "path": "<Keyboard>/x",
+                    "path": "<Keyboard>/leftArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -939,7 +884,7 @@
                 {
                     "name": "",
                     "id": "a60f5d58-a523-450c-9a0c-c66810397791",
-                    "path": "<Keyboard>/z",
+                    "path": "<Keyboard>/upArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -982,34 +927,12 @@
                 },
                 {
                     "name": "",
-                    "id": "2df921e7-a402-4b02-a969-944b4fe19e7b",
-                    "path": "<Keyboard>/f7",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ClassicLoad",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "d1ac04c3-6136-4143-9aa2-589e08a8376b",
                     "path": "<Mouse>/scroll/y",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "CameraZoom",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "aca4c6a4-cfab-4a61-92c2-0b23424d9d29",
-                    "path": "<Keyboard>/f8",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "CliffLoad",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -1032,6 +955,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "Control",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "dc6e23f2-883f-4806-9c88-47ca940f20c1",
+                    "path": "<Mouse>/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MouseDelta",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "072352bc-5eb1-4182-bb3c-0c1188b59ba5",
+                    "path": "<Mouse>/middleButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MouseWheelButton",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

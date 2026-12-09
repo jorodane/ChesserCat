@@ -926,6 +926,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1163704474468238527, guid: e29c148363bd1d544b820a9bd1b0dcbf, type: 3}
+      propertyPath: m_Padding.m_Left
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1163704474468238527, guid: e29c148363bd1d544b820a9bd1b0dcbf, type: 3}
+      propertyPath: m_Padding.m_Right
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1169335229816906347, guid: e29c148363bd1d544b820a9bd1b0dcbf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

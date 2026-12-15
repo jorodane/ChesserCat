@@ -5,230 +5,230 @@ using UnityEngine.UI;
 
 public class ObjectPoolModule
 {
-	public const double UpdateInterval = 0.033;
+    public const double UpdateInterval = 0.033;
 
-	//¿ÀºêÁ§Æ® ÇÏ³ª¸¦ °ü¸®ÇÏ´Â ÇÏÃ» ¸ğµâ!
-	//¿ÀºêÁ§Æ® ÇÏ³ª¸¦ ´ã´çÇÒ °Å¶ó¸é, ¾î¶² °ÍµéÀÌ ÇÊ¿äÇÒ±î?
-	//³»°¡ ¹» ÇÏ¸é µÇ´Âµ¥?
-	PoolSetting _setting;
-	public PoolSetting Setting => _setting;
+    //ì˜¤ë¸Œì íŠ¸ í•˜ë‚˜ë¥¼ ê´€ë¦¬í•˜ëŠ” í•˜ì²­ ëª¨ë“ˆ!
+    //ì˜¤ë¸Œì íŠ¸ í•˜ë‚˜ë¥¼ ë‹´ë‹¹í•  ê±°ë¼ë©´, ì–´ë–¤ ê²ƒë“¤ì´ í•„ìš”í• ê¹Œ?
+    //ë‚´ê°€ ë­˜ í•˜ë©´ ë˜ëŠ”ë°?
+    PoolSetting _setting;
+    public PoolSetting Setting => _setting;
 
-	Transform rootTransform;
+    Transform rootTransform;
 
-	//"´ë±â¿­"À» ¸¸µé °Ì´Ï´Ù!
-	//                                          ¼±  ÀÔ  ¼±  Ãâ
-	//                                Queue => ¸ÕÀú ¿Â ¾Ö°¡ ¸ÕÀú °£´Ù
-	//"´ë±â¿­"¿¡ ½º½º·Î µé¾î°¡´Â °æ¿ì! => Å¥¸¦ Àâ´Â´Ù! / µ¹¸°´Ù!
-	//Áø¿­´ë => ¹Û¿¡ ÀÖ´Â °Å¸¦ ¸ÕÀú °¡Á®¿Í¿ä
-	//          ¸Ç ¸¶Áö¸·¿¡
-	//          ÈÄ   ÀÔ         ¼±   Ãâ => Stack
-	Queue<GameObject> prepareQueue = new();
+    //"ëŒ€ê¸°ì—´"ì„ ë§Œë“¤ ê²ë‹ˆë‹¤!
+    //                                          ì„   ì…  ì„   ì¶œ
+    //                                Queue => ë¨¼ì € ì˜¨ ì• ê°€ ë¨¼ì € ê°„ë‹¤
+    //"ëŒ€ê¸°ì—´"ì— ìŠ¤ìŠ¤ë¡œ ë“¤ì–´ê°€ëŠ” ê²½ìš°! => íë¥¼ ì¡ëŠ”ë‹¤! / ëŒë¦°ë‹¤!
+    //ì§„ì—´ëŒ€ => ë°–ì— ìˆëŠ” ê±°ë¥¼ ë¨¼ì € ê°€ì ¸ì™€ìš”
+    //          ë§¨ ë§ˆì§€ë§‰ì—
+    //          í›„   ì…         ì„    ì¶œ => Stack
+    Queue<GameObject> prepareQueue = new();
 
-	//ÀÛ¾÷ÁßÀÎ ¾ÖµéÀº ¿Ö Queue³ª StackÀÌ ¾Æ´ÏÁÒ?
-	//°¡´Âµ¥ ¼ø¼­ ¾ø´Ù
-	//List<GameObject> inProgressList = new();
+    //ì‘ì—…ì¤‘ì¸ ì• ë“¤ì€ ì™œ Queueë‚˜ Stackì´ ì•„ë‹ˆì£ ?
+    //ê°€ëŠ”ë° ìˆœì„œ ì—†ë‹¤
+    //List<GameObject> inProgressList = new();
 
-	//±¸ÀÎÇÒ ¶§, "4³âÁ¦ ´ëÇĞ ÀÌ»ó, ½½¶óÀÓ Á¶·Ã ÀÚ°İÁõ 2±Ş ÀÌ»ó, ½½¶óÀÓ ¹è¾ç¼Ò °æ·Â 3³â ÀÌ»ó"
-	//»ı¼ºÇÒ ¶§ Á¤º¸¸¦ ³Ö¾îÁÖ±â!
-	//»ı¼ºÀÚ! ¹İÈ¯°ª => º»ÀÎ, ÀÌ¸§ => º»ÀÎ
-	public ObjectPoolModule(PoolSetting newSetting)
-	{
-		_setting = newSetting;
-	}
+    //êµ¬ì¸í•  ë•Œ, "4ë…„ì œ ëŒ€í•™ ì´ìƒ, ìŠ¬ë¼ì„ ì¡°ë ¨ ìê²©ì¦ 2ê¸‰ ì´ìƒ, ìŠ¬ë¼ì„ ë°°ì–‘ì†Œ ê²½ë ¥ 3ë…„ ì´ìƒ"
+    //ìƒì„±í•  ë•Œ ì •ë³´ë¥¼ ë„£ì–´ì£¼ê¸°!
+    //ìƒì„±ì! ë°˜í™˜ê°’ => ë³¸ì¸, ì´ë¦„ => ë³¸ì¸
+    public ObjectPoolModule(PoolSetting newSetting)
+    {
+        _setting = newSetting;
+    }
 
-	public IEnumerator Initialize()
-	{
-		//ºÎ¸ğ - ÀÚ½Ä °ü°è¸¦ ¸¸µé±â!
-		//Æú´õÃ³·³ ¾µ ¼ö ÀÖ´Â °ÍÀ» ¸¸µé¾îº¼°Ô¿ä!
-		rootTransform = new GameObject(Setting.poolName).transform;
+    public IEnumerator Initialize()
+    {
+        //ë¶€ëª¨ - ìì‹ ê´€ê³„ë¥¼ ë§Œë“¤ê¸°!
+        //í´ë”ì²˜ëŸ¼ ì“¸ ìˆ˜ ìˆëŠ” ê²ƒì„ ë§Œë“¤ì–´ë³¼ê²Œìš”!
+        rootTransform = new GameObject(Setting.poolName).transform;
 
-		//Ç®¸µÇÏ·Á°í ÇÏ´Â ¿øº» ÇÁ¸®ÆÕ¿¡ "PooledObject"¶ó°í ÇÏ´Â °ÍÀÌ
-		//¾Èµé¾îÀÖÀ¸¸é! => ³Ê´Â Ç®¸µµÈ Ä£±¸¾ß! => Ãß°¡ÇØÁÙ ÇÊ¿ä°¡ ÀÖÁö ¾ÊÀ»±î?
-		//ÀÌÁ¦ºÎÅÍ Ç®¸µµÇ´Â ¿ÀºêÁ§Æ®´Â ½Ï ´Ù PooledObject¸¦ °¡Áö°Ô µÊ!
-		Setting.target?.TryAddComponent<PooledObject>();
+        //í’€ë§í•˜ë ¤ê³  í•˜ëŠ” ì›ë³¸ í”„ë¦¬íŒ¹ì— "PooledObject"ë¼ê³  í•˜ëŠ” ê²ƒì´
+        //ì•ˆë“¤ì–´ìˆìœ¼ë©´! => ë„ˆëŠ” í’€ë§ëœ ì¹œêµ¬ì•¼! => ì¶”ê°€í•´ì¤„ í•„ìš”ê°€ ìˆì§€ ì•Šì„ê¹Œ?
+        //ì´ì œë¶€í„° í’€ë§ë˜ëŠ” ì˜¤ë¸Œì íŠ¸ëŠ” ì‹¹ ë‹¤ PooledObjectë¥¼ ê°€ì§€ê²Œ ë¨!
+        Setting.target?.TryAddComponent<PooledObject>();
 
-		//°ÔÀÓ ÇÏ¸é¼­ ¹Ì´Ï¾ğÀ» 30°³ ¾µ °Å´Ï±î! ±× ¸¸Å­ ÁØºñ¸¦ ¹Ì¸® ÇØ³õ¾Æ¾ßÁö!
-		//»õ·Î¿î ¿ÀºêÁ§Æ®¸¦ ¹Ì¸® ´ë±â½ÃÅ³ °ÅÀÓ!
-		//ÅÊÄ¿ 7¸í ´ë±âÇØÁÖ¼¼¿ä.
-		//µå·³Åë ¾Õ¿¡ ºÒ ÂØ°í ÀÖ´Â Ä£±¸ ¼¼¸í
-		yield return PrepareObjects(Setting.countInitial);
-	}
+        //ê²Œì„ í•˜ë©´ì„œ ë¯¸ë‹ˆì–¸ì„ 30ê°œ ì“¸ ê±°ë‹ˆê¹Œ! ê·¸ ë§Œí¼ ì¤€ë¹„ë¥¼ ë¯¸ë¦¬ í•´ë†“ì•„ì•¼ì§€!
+        //ìƒˆë¡œìš´ ì˜¤ë¸Œì íŠ¸ë¥¼ ë¯¸ë¦¬ ëŒ€ê¸°ì‹œí‚¬ ê±°ì„!
+        //íƒ±ì»¤ 7ëª… ëŒ€ê¸°í•´ì£¼ì„¸ìš”.
+        //ë“œëŸ¼í†µ ì•ì— ë¶ˆ ì¬ê³  ìˆëŠ” ì¹œêµ¬ ì„¸ëª…
+        yield return PrepareObjects(Setting.countInitial);
+    }
 
-	//´ë±âÀÚ! => °ü¸®¸¦ ÇØÁÖ·Á¸é!
-	//´ë±âÇÏ°í ÀÖ´Â ¾Öµé Áß¿¡ ¾Æ¹«³ª µ¥·Á¿Íµµ µÇ´Â°¡?
-	//»õº® 6½Ã Ãâ±Ù, ¾ÆÄ§ 9½Ã Ãâ±Ù, ¾ÆÄ§ 10½Ã Ãâ±Ù
-	//1¸í µ¥·Á°¡·Á°í ÇÔ => ¾ÆÄ§ 9½Ã ³Ê ³ª¿Í!
-	//¸ÕÀú ¿Â ¾Ö´Â???
-	GameObject PrepareObject()
-	{
-		//Fake Null Check
-		if(!Setting.target) return null;
-		GameObject result = ObjectManager.CreateObject(Setting.target, rootTransform);
-		EnqueueObject(result);
-		return result;
-	}
+    //ëŒ€ê¸°ì! => ê´€ë¦¬ë¥¼ í•´ì£¼ë ¤ë©´!
+    //ëŒ€ê¸°í•˜ê³  ìˆëŠ” ì• ë“¤ ì¤‘ì— ì•„ë¬´ë‚˜ ë°ë ¤ì™€ë„ ë˜ëŠ”ê°€?
+    //ìƒˆë²½ 6ì‹œ ì¶œê·¼, ì•„ì¹¨ 9ì‹œ ì¶œê·¼, ì•„ì¹¨ 10ì‹œ ì¶œê·¼
+    //1ëª… ë°ë ¤ê°€ë ¤ê³  í•¨ => ì•„ì¹¨ 9ì‹œ ë„ˆ ë‚˜ì™€!
+    //ë¨¼ì € ì˜¨ ì• ëŠ”???
+    GameObject PrepareObject()
+    {
+        //Fake Null Check
+        if (!Setting.target) return null;
+        GameObject result = ObjectManager.CreateObject(Setting.target, rootTransform);
+        EnqueueObject(result);
+        return result;
+    }
 
-    //uint => ¸¶ÀÌ³Ê½º°¡ Á¸ÀçÇÏ¸é ¾ÈµÊ!
-    //unsigned => ºÎÈ£ ¾ø´Â!
+    //uint => ë§ˆì´ë„ˆìŠ¤ê°€ ì¡´ì¬í•˜ë©´ ì•ˆë¨!
+    //unsigned => ë¶€í˜¸ ì—†ëŠ”!
     IEnumerator PrepareObjects(uint count)
-	{
-		if (!Setting.target) yield break;
-		double lastUpdate = Time.realtimeSinceStartupAsDouble;
+    {
+        if (!Setting.target) yield break;
+        double lastUpdate = Time.realtimeSinceStartupAsDouble;
         for (uint i = 0; i < count; i++)
-		{
-			GameObject result = CreateFromPrefab();
-			EnqueueObject(result);
+        {
+            GameObject result = CreateFromPrefab();
+            EnqueueObject(result);
             double currentTime = Time.realtimeSinceStartupAsDouble;
-			if(currentTime - lastUpdate > UpdateInterval)
-			{
-				lastUpdate = currentTime;
-				yield return result;
-			}
-		}
-	}
+            if (currentTime - lastUpdate > UpdateInterval)
+            {
+                lastUpdate = currentTime;
+                yield return result;
+            }
+        }
+    }
 
-    //¿©¼ö¿¡¼­ ¿øÀ¯¸¦ ¹Ş¾Æ¿ä, ¿©¼öÀÇ ±â¸§°ªÀº ºñ½Ô´Ï´Ù. => ¿øÀ¯¸¦ °øÁ¤ÇØ¼­ => º»»ç·Î º¸³½ ´ÙÀ½¿¡ => ±×°É ¹Ş¾Æ¿Í¾ß ÇÔ
-    //													´ëÇÑ¹Î±¹¿¡¼­ °¡Àå ¿î¼Û°Å¸®°¡ ±ä °÷
-    //¿©±â¿¡¼­µµ ¹º°¡ ÀÛ¾÷À» ¾ÖÃÊ¿¡ ¾ÈÇÏ´Â °Ô ÀÖ¾î¾ß => »©µ¹¸®´Â °Ô ÀÖ¾î¾ß Á¶±İ ´õ ¼º´É»ó ÁÁ´Ù!
+    //ì—¬ìˆ˜ì—ì„œ ì›ìœ ë¥¼ ë°›ì•„ìš”, ì—¬ìˆ˜ì˜ ê¸°ë¦„ê°’ì€ ë¹„ìŒ‰ë‹ˆë‹¤. => ì›ìœ ë¥¼ ê³µì •í•´ì„œ => ë³¸ì‚¬ë¡œ ë³´ë‚¸ ë‹¤ìŒì— => ê·¸ê±¸ ë°›ì•„ì™€ì•¼ í•¨
+    //													ëŒ€í•œë¯¼êµ­ì—ì„œ ê°€ì¥ ìš´ì†¡ê±°ë¦¬ê°€ ê¸´ ê³³
+    //ì—¬ê¸°ì—ì„œë„ ë­”ê°€ ì‘ì—…ì„ ì• ì´ˆì— ì•ˆí•˜ëŠ” ê²Œ ìˆì–´ì•¼ => ë¹¼ëŒë¦¬ëŠ” ê²Œ ìˆì–´ì•¼ ì¡°ê¸ˆ ë” ì„±ëŠ¥ìƒ ì¢‹ë‹¤!
     void PrepareObjects(uint count, out GameObject activeObject)
-	{
-		if (!Setting.target)
-		{
-			activeObject = null;
-			return;
-		}
+    {
+        if (!Setting.target)
+        {
+            activeObject = null;
+            return;
+        }
 
-		activeObject = CreateFromPrefab();
+        activeObject = CreateFromPrefab();
 
-		for (uint i = 1; i < count; i++)
-		{
-			GameObject result = CreateFromPrefab();
-			EnqueueObject(result);
-		}
-	}
+        for (uint i = 1; i < count; i++)
+        {
+            GameObject result = CreateFromPrefab();
+            EnqueueObject(result);
+        }
+    }
 
-	public GameObject CreateFromPrefab()
-	{
-		GameObject result = ObjectManager.CreateObject(Setting.target, rootTransform);
+    public GameObject CreateFromPrefab()
+    {
+        GameObject result = ObjectManager.CreateObject(Setting.target, rootTransform);
 
-		if (result)
-		{
-			result.name = Setting.poolName;
+        if (result)
+        {
+            result.name = Setting.poolName;
 
-			if(result.TryGetComponent(out PooledObject pool))
-			{
-				//³Ê.. Á×À» ¶§ µÇ¸é ³ªÀÇ Á×À½ ÇÔ¼ö¸¦ ¾²°Å¶ó!
-				pool.OnEnqueueEvent -= DestroyObject;
-				pool.OnEnqueueEvent += DestroyObject;
-			}
-		}
+            if (result.TryGetComponent(out PooledObject pool))
+            {
+                //ë„ˆ.. ì£½ì„ ë•Œ ë˜ë©´ ë‚˜ì˜ ì£½ìŒ í•¨ìˆ˜ë¥¼ ì“°ê±°ë¼!
+                pool.OnEnqueueEvent -= DestroyObject;
+                pool.OnEnqueueEvent += DestroyObject;
+            }
+        }
 
-		return result;
-	}
+        return result;
+    }
 
-	//¿ÀºêÁ§Æ®¸¦ »ı¼ºÇØ´Ş¶ó°í ºÎÅ¹!
-	public GameObject CreateObject(Transform parent = null)
-	{
-		GameObject result;
-		//´ë±â¿­¿¡ ¾Æ¹«µµ ¾øÀ» ¶§
-		if(!prepareQueue.TryDequeue(out result))
-		{
-			//»õ·Î ´ë±âÀÚ¸¦ »Ì¾Æ¼­ °¡Á®¿À¸é µË´Ï´Ù!
-			//Ãß°¡ÇÒ ¶§¸¶´Ù ¸î °³¾¿ ³ÖÀ¸¶ó°í ÇÏ´Â °ÍÀ» ¼ıÀÚ·Î ¼³Á¤ÇØ³õ¾Ò±â ¶§¹®!
-			PrepareObjects(Setting.countAdditional, out result);
-		}
+    //ì˜¤ë¸Œì íŠ¸ë¥¼ ìƒì„±í•´ë‹¬ë¼ê³  ë¶€íƒ!
+    public GameObject CreateObject(Transform parent = null)
+    {
+        GameObject result;
+        //ëŒ€ê¸°ì—´ì— ì•„ë¬´ë„ ì—†ì„ ë•Œ
+        if (!prepareQueue.TryDequeue(out result))
+        {
+            //ìƒˆë¡œ ëŒ€ê¸°ìë¥¼ ë½‘ì•„ì„œ ê°€ì ¸ì˜¤ë©´ ë©ë‹ˆë‹¤!
+            //ì¶”ê°€í•  ë•Œë§ˆë‹¤ ëª‡ ê°œì”© ë„£ìœ¼ë¼ê³  í•˜ëŠ” ê²ƒì„ ìˆ«ìë¡œ ì„¤ì •í•´ë†“ì•˜ê¸° ë•Œë¬¸!
+            PrepareObjects(Setting.countAdditional, out result);
+        }
 
-		if(result) //¸¸µé¾îÁ³´Ù¸é!
-		{
-			//PooledObject°¡ µé¾îÀÖ´ÂÁö È®ÀÎÇÏ±â
-			if(result.TryGetComponent(out PooledObject pool))
-			{
-				pool.Dequeue(); //¸ó½ºÅÍ °­¸²!
-			}
-			result.SetActive(true);
-			Transform currentTransform = result.transform;
-			Transform originTransform = Setting.target.transform;
+        if (result) //ë§Œë“¤ì–´ì¡Œë‹¤ë©´!
+        {
+            //PooledObjectê°€ ë“¤ì–´ìˆëŠ”ì§€ í™•ì¸í•˜ê¸°
+            if (result.TryGetComponent(out PooledObject pool))
+            {
+                pool.Dequeue(); //ëª¬ìŠ¤í„° ê°•ë¦¼!
+            }
+            result.SetActive(true);
+            Transform currentTransform = result.transform;
+            Transform originTransform = Setting.target.transform;
 
-			currentTransform.SetParent(parent);
-			//À§Ä¡,Å©±â,È¸ÀüÀ» "ºÎ¸ğ¸¦ ±âÁØÀ¸·Î" ÃÊ±âÈ­ÇØÁà¾ßÇÔ!
-			//2°¡Áö »óÈ² (ÀÏ¹İÀûÀÎ »óÈ², UIÀÎ »óÈ²)
-			//³»°¡.. ·ºÆ®Æ®·£½ºÆûÀÎµ¥.. ¿øº»µµ.. ·ºÆ®Æ®·£½ºÆûÀÌ°Ú...Áö?
-			//µÑ ´Ù ·ºÆ®Æ®·£½ºÆûÀÌ¶ó¸é!
-			if(currentTransform is RectTransform asRectTransform 
-				&& originTransform is RectTransform originRectTransform)
-			{
-				//1.¾ŞÄ¿¸¦ º¹»çÇØ¿À±â
-				asRectTransform.anchorMin = originRectTransform.anchorMin;
-				asRectTransform.anchorMax = originRectTransform.anchorMax;
-				//2.ÇÇ¹şµµ º¹»çÇØ¿À±â
-				asRectTransform.pivot = originRectTransform.pivot;
+            currentTransform.SetParent(parent);
+            //ìœ„ì¹˜,í¬ê¸°,íšŒì „ì„ "ë¶€ëª¨ë¥¼ ê¸°ì¤€ìœ¼ë¡œ" ì´ˆê¸°í™”í•´ì¤˜ì•¼í•¨!
+            //2ê°€ì§€ ìƒí™© (ì¼ë°˜ì ì¸ ìƒí™©, UIì¸ ìƒí™©)
+            //ë‚´ê°€.. ë ‰íŠ¸íŠ¸ëœìŠ¤í¼ì¸ë°.. ì›ë³¸ë„.. ë ‰íŠ¸íŠ¸ëœìŠ¤í¼ì´ê² ...ì§€?
+            //ë‘˜ ë‹¤ ë ‰íŠ¸íŠ¸ëœìŠ¤í¼ì´ë¼ë©´!
+            if (currentTransform is RectTransform asRectTransform
+                && originTransform is RectTransform originRectTransform)
+            {
+                //1.ì•µì»¤ë¥¼ ë³µì‚¬í•´ì˜¤ê¸°
+                asRectTransform.anchorMin = originRectTransform.anchorMin;
+                asRectTransform.anchorMax = originRectTransform.anchorMax;
+                //2.í”¼ë²—ë„ ë³µì‚¬í•´ì˜¤ê¸°
+                asRectTransform.pivot = originRectTransform.pivot;
 
-				//È­¸éÀ» °»½Å!
-				if(parent)
-				{
-					LayoutRebuilder.ForceRebuildLayoutImmediate(parent.transform as RectTransform);
-				}
+                //í™”ë©´ì„ ê°±ì‹ !
+                if (parent)
+                {
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(parent.transform as RectTransform);
+                }
 
-				//ÀÌ Ä£±¸°¡ stretchÀÎ °ÍÀ» È®ÀÎÇÒ ¼ö ÀÖ´Â ¹æ¹ı!
-				bool stretchX = asRectTransform.anchorMin.x != asRectTransform.anchorMax.x;
-				bool stretchY = asRectTransform.anchorMin.y != asRectTransform.anchorMax.y;
-				if(stretchX || stretchY)
-				{
-					//À§Ä¡ ±âÁØ°ªÀ» °¡Á®¿Â´Ù.
-					asRectTransform.offsetMin = originRectTransform.offsetMin;
-					asRectTransform.offsetMax = originRectTransform.offsetMax;
+                //ì´ ì¹œêµ¬ê°€ stretchì¸ ê²ƒì„ í™•ì¸í•  ìˆ˜ ìˆëŠ” ë°©ë²•!
+                bool stretchX = asRectTransform.anchorMin.x != asRectTransform.anchorMax.x;
+                bool stretchY = asRectTransform.anchorMin.y != asRectTransform.anchorMax.y;
+                if (stretchX || stretchY)
+                {
+                    //ìœ„ì¹˜ ê¸°ì¤€ê°’ì„ ê°€ì ¸ì˜¨ë‹¤.
+                    asRectTransform.offsetMin = originRectTransform.offsetMin;
+                    asRectTransform.offsetMax = originRectTransform.offsetMax;
 
-					//if(stretchX)
-					//{
-					//	asRectTransform.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Left, originRectTransform.offsetMin.x, 0);
-					//	//                                                           ¿À¸¥ÂÊ             +¹æÇâÀ¸·Î °¡¸é ¿À¸¥ÂÊ¿¡¼­ ¿À¸¥ÂÊÀÌ´Ï±î
-					//	//                                                                              -¹æÇâÀ¸·Î °¡°í ½Í´Ù!
-					//	asRectTransform.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Right, -originRectTransform.offsetMax.x, 0);
-					//}
-					//if(stretchY)
-					//{
-					//	asRectTransform.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Bottom, originRectTransform.offsetMin.y, 0);
-					//	asRectTransform.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Top, -originRectTransform.offsetMax.y, 0);
-					//}
-				}
-				else
-				{
-					//3.¾ŞÄ¿¸¦ ±âÁØÀ¸·Î ¸¸µç "À§Ä¡"°ªÀ» °¡Á®¿Í¾ß ÇÔ!
-					asRectTransform.anchoredPosition = originRectTransform.anchoredPosition;
-					//4.UIÀÇ "»çÀÌÁî °ª"À» °¡Á®¿Â´Ù
-					asRectTransform.sizeDelta = originRectTransform.sizeDelta;
-				}
-			}
-			else
-			{
-				currentTransform.localPosition = originTransform.localPosition;
-			}
-			currentTransform.localRotation = originTransform.localRotation;
-			currentTransform.localScale = originTransform.localScale;
+                    //if(stretchX)
+                    //{
+                    //	asRectTransform.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Left, originRectTransform.offsetMin.x, 0);
+                    //	//                                                           ì˜¤ë¥¸ìª½             +ë°©í–¥ìœ¼ë¡œ ê°€ë©´ ì˜¤ë¥¸ìª½ì—ì„œ ì˜¤ë¥¸ìª½ì´ë‹ˆê¹Œ
+                    //	//                                                                              -ë°©í–¥ìœ¼ë¡œ ê°€ê³  ì‹¶ë‹¤!
+                    //	asRectTransform.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Right, -originRectTransform.offsetMax.x, 0);
+                    //}
+                    //if(stretchY)
+                    //{
+                    //	asRectTransform.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Bottom, originRectTransform.offsetMin.y, 0);
+                    //	asRectTransform.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Top, -originRectTransform.offsetMax.y, 0);
+                    //}
+                }
+                else
+                {
+                    //3.ì•µì»¤ë¥¼ ê¸°ì¤€ìœ¼ë¡œ ë§Œë“  "ìœ„ì¹˜"ê°’ì„ ê°€ì ¸ì™€ì•¼ í•¨!
+                    asRectTransform.anchoredPosition = originRectTransform.anchoredPosition;
+                    //4.UIì˜ "ì‚¬ì´ì¦ˆ ê°’"ì„ ê°€ì ¸ì˜¨ë‹¤
+                    asRectTransform.sizeDelta = originRectTransform.sizeDelta;
+                }
+            }
+            else
+            {
+                currentTransform.localPosition = originTransform.localPosition;
+            }
+            currentTransform.localRotation = originTransform.localRotation;
+            currentTransform.localScale = originTransform.localScale;
 
-		}
+        }
 
-		return result;
-	}
+        return result;
+    }
 
-	//¿ÀºêÁ§Æ®¸¦ Á¦°ÅÇØ´Ş¶ó°í ºÎÅ¹!
-	public void DestroyObject(GameObject target)
-	{
-		//Á¦°ÅÇÏ´Â ¹æ¹ıÀº ¾î¶»°Ô µÉ±î?
-		EnqueueObject(target);
-		if(target)
-		{
-			target.transform.SetParent(rootTransform);
-		}
-	}
+    //ì˜¤ë¸Œì íŠ¸ë¥¼ ì œê±°í•´ë‹¬ë¼ê³  ë¶€íƒ!
+    public void DestroyObject(GameObject target)
+    {
+        //ì œê±°í•˜ëŠ” ë°©ë²•ì€ ì–´ë–»ê²Œ ë ê¹Œ?
+        EnqueueObject(target);
+        if (target)
+        {
+            target.transform.SetParent(rootTransform);
+        }
+    }
 
-	public void EnqueueObject(GameObject target)
-	{
-		if (!target) return;	
+    public void EnqueueObject(GameObject target)
+    {
+        if (!target) return;
 
-		target.SetActive(false);
+        target.SetActive(false);
 
-		//´ë±â¿­¿¡ ³Ö±â!
-		prepareQueue.Enqueue(target);
-	}
+        //ëŒ€ê¸°ì—´ì— ë„£ê¸°!
+        prepareQueue.Enqueue(target);
+    }
 }

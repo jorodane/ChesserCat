@@ -27,6 +27,7 @@ public enum ScreenType
 	Title	= 3,
 	Battle	= 4,
 	Stage	= 5,
+    Splash  = 6,
 	_Length,
 }
 

@@ -25,7 +25,8 @@ public class UIManager : ManagerBase
 
 	readonly KeyValuePair<ScreenType, string>[] globalScreenArray =
 	{
-		new (ScreenType.Title , "TitleScreen"),
+		new (ScreenType.Splash, "SplashScreen"),
+		new (ScreenType.Title,  "TitleScreen"),
 		new (ScreenType.Battle, "BattleScreen"),
 		new (ScreenType.Stage,	"StageScreen"),
 	};
@@ -100,6 +101,7 @@ public class UIManager : ManagerBase
 		foreach (var currentPair in globalScreenArray)
 		{
 			UIBase created = screenModule?.CreateUI(currentPair.Key, currentPair.Value, _switcherTransform);
+            Debug.Log($"{currentPair.Key} {currentPair.Value}");
 			if (created is IOpenable asOpenable) asOpenable.Close(false);
 		}
 
